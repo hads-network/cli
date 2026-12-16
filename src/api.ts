@@ -115,10 +115,13 @@ export class HadsApi {
   }
 
   // serving (by site key, no account token)
-  serve(siteKey: string, opts: { format?: "json" | "text" | "ansi" | "html"; topic?: string; slot?: string } = {}) {
+  serve(
+    siteKey: string,
+    opts: { format?: "json" | "text" | "ansi" | "html"; topic?: string; slot?: string; lang?: string } = {},
+  ) {
     return this.request("GET", "/v1/serve", {
       auth: false,
-      query: { site_key: siteKey, format: opts.format || "json", topic: opts.topic, slot: opts.slot },
+      query: { site_key: siteKey, format: opts.format || "json", topic: opts.topic, slot: opts.slot, lang: opts.lang },
       accept: opts.format && opts.format !== "json" ? "text/plain, */*" : "application/json",
     });
   }

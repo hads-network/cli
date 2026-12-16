@@ -31,8 +31,12 @@ export const tools: ToolDef[] = [
       site_key: z.string().describe("The site key (site_…) of the surface that shows the ad"),
       format: z.enum(["text", "json", "ansi"]).optional().describe("text (default), json or ansi"),
       topic: z.string().optional().describe("A topic slug hint, e.g. programming (see hads_topics)"),
+      lang: z
+        .string()
+        .optional()
+        .describe("The language of the conversation the ad goes into, ISO 639-1 (en, ru, de): ads in it come first"),
     },
-    run: (api, a) => api.serve(a.site_key, { format: a.format || "text", topic: a.topic }),
+    run: (api, a) => api.serve(a.site_key, { format: a.format || "text", topic: a.topic, lang: a.lang }),
   },
   {
     name: "hads_account",
