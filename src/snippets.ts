@@ -6,7 +6,7 @@ export function snippet(site: any, engine: string, format: SnippetFormat): strin
   if (format === "terminal" || site.kind === "tui") {
     return [
       `# print an ad in a terminal (ANSI, an OSC 8 link)`,
-      `curl -s "${engine}/v1/serve?site_key=${key}&format=ansi"`,
+      `curl -s "${engine}/v1/serve?site_key=${key}&format=ansi&lang=\${LANG%%_*}"`,
       ``,
       `# or with this package`,
       `npx -y hads-cli serve --site-key ${key}`,
@@ -14,8 +14,8 @@ export function snippet(site: any, engine: string, format: SnippetFormat): strin
   }
   if (format === "ai") {
     return [
-      `# one plain line an agent or chatbot appends under its answer`,
-      `curl -s "${engine}/v1/serve?site_key=${key}&format=text"`,
+      `# one plain line an agent or chatbot appends under its answer; lang is the conversation's language`,
+      `curl -s "${engine}/v1/serve?site_key=${key}&format=text&lang=en"`,
     ].join("\n");
   }
   return [

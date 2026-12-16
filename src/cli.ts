@@ -75,6 +75,13 @@ Options: --json (machine output), --engine URL, --token hat_…
 Environment: HADS_TOKEN, HADS_ENGINE_URL, HADS_SITE_KEY
 Config: ${configPath()}`;
 
+/** The terminal's language from LC_ALL / LC_MESSAGES / LANG ("ru_RU.UTF-8" → "ru"); C and POSIX say nothing. */
+function terminalLang(): string | undefined {
+  const raw = process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || "";
+  const m = /^([a-zA-Z]{2,3})(?:$|[_.@-])/.exec(raw);
+  return m ? m[1].toLowerCase() : undefined;
+}
+
 function out(flags: Flags, value: unknown, human?: () => void) {
   if (flags.json || !human) console.log(typeof value === "string" ? value : JSON.stringify(value, null, 2));
   else human();
@@ -257,7 +264,8 @@ async function main() {
     case "serve": {
       const key = need(flags["site-key"] || process.env.HADS_SITE_KEY, "A site key is needed: --site-key site_… or HADS_SITE_KEY");
       const format = ((flags.format as string) || (flags.json ? "json" : process.stdout.isTTY ? "ansi" : "text")) as any;
-      const res = await api.serve(key, { format, topic: (flags.topic as string) || sub });
+      const lang = (flags.lang as string) || terminalLang();
+      const res = await api.serve(key, { format, topic: (flags.topic as string) || sub, lang });
       if (!res) return;
       return console.log(typeof res === "string" ? res.replace(/\n+$/, "") : JSON.stringify(res, null, 2));
     }
