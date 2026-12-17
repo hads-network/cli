@@ -1,6 +1,6 @@
 {
   "name": "hads-cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.hads-network/hads",
   "description": "HADS from the terminal and for AI agents: a CLI and an MCP server for the HADS ad exchange.",
   "license": "MIT",
